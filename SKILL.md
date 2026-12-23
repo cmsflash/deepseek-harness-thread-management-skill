@@ -248,6 +248,10 @@ observation time or registry mtime in Pacific Time. Do not claim an exact sideba
 render count or infer activity from file counts. Details are in
 [Counting sessions](references/counting.md).
 
+## Inspect raw turn/provider errors
+
+`read-last-reply.mjs` returns completed text turns and omits DSH runtime `turn/end` provider errors (such as `insufficient_quota` or `429`). To inspect raw errors for a dead Report, read `~/.dsh/sessions/<encoded-cwd>/<session-id>/session.v4.jsonl.zstd` directly with `zstdcat` (never recursive-glob `~/.dsh/` because `~/.dsh/attachments/` is large).
+
 ## Completion checks
 
 Confirm that the evidence belongs to the approved Host and exact target. Keep
